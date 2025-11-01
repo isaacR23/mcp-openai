@@ -1,0 +1,36 @@
+{
+  "tasks": {
+    "dev": "deno run --env=.env --allow-net --allow-env --allow-read --allow-write --watch main.ts",
+    "start": "deno run --env=.env --allow-net --allow-env --allow-read --allow-write main.ts",
+    "test": "deno test --env=.env --allow-net --allow-read --allow-write --allow-env"
+  },
+  "imports": {
+    "@oak/oak": "jsr:@oak/oak@^17.1.5",
+    "@upstash/redis": "npm:@upstash/redis@^1.35.1",
+    "@zod/zod": "jsr:@zod/zod@^4.0.5",
+    "ethers": "npm:ethers@^6.15.0",
+    "jose": "npm:jose@^6.1.0",
+    "nanoid": "npm:nanoid@^5.1.5"
+  },
+  "compilerOptions": {
+    "lib": [
+      "deno.window"
+    ],
+    "strict": true
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "recommended"
+      ]
+    }
+  },
+  "deploy": {
+    "project": "1e7dd67c-7ecd-4051-824d-8c81e3f9a3f2",
+    "exclude": [
+      "**/node_modules"
+    ],
+    "include": [],
+    "entrypoint": "main.ts"
+  }
+}
